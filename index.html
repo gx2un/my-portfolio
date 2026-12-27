@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가은의 포트폴리오</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">가은의 포트폴리오</a> 
+        <button class="hamburger" aria-label="메뉴 열기">☰</button>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+    </header>
+    <main>
+        <section id="hero">
+            <h1>안녕하세요! 저는 김가은입니다.</h1>
+            <p>현재 충남대학교 공과대학 컴퓨터인공지능학부 학생입니다.</p>
+            <a href="#projects" class="btn">프로젝트 보기</a>
+            <a href="#contact" class="btn">연락하기</a>
+
+        </section>
+        <section id="about">
+            <h2>About Me</h2>
+            <img src="images/profile.jpg" alt="가은의 프로필 사진">
+            <p>AI와 프로그래밍에 관심이 있습니다. 바이브 코딩으로 웹사이트 등을 개발하는 대회에도 자주 참여했습니다. </p>
+        </section>
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+        </section>
+        <section id="projects">
+            <h2>Projects</h2>
+            <div id="project-list">
+                
+            </div>
+        </section>
+        <section id="contact">
+            <h2>Contact</h2>
+            <form id="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="name">이름</label>
+                    <input type="text" id="name">
+                    <p class="error-message" id="name-error"></p>
+                </div>
+                <div class="form-group">
+                    <label for="email">이메일</label>
+                    <input type="email" id="email">
+                    <p class="error-message" id="email-error"></p>
+                </div>
+                <div class="form-group">
+                    <label for="message">메세지</label>
+                    <textarea id="message" rows="5"></textarea>
+                    <p class="error-message" id="message-error"></p>
+                </div>
+                <button type="submit" class="btn">보내기</button>
+                <p class="form-success"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 김가은</p>
+        <a href="https://github.com/gx2un">GitHub</a>
+    </footer>
+    <button class="scroll-top" aria-label="맨 위로">↑</button>
+</body>
+</html>
