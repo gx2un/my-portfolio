@@ -35,7 +35,15 @@ scrollTopBtn.addEventListener("click", () => {
 
 const themeToggle = document.querySelector(".theme-toggle");
 
-let theme = localStorage.getItem("theme") || "light";
+const getInitialTheme = () => {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) return savedTheme;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
+
+let theme = getInitialTheme();
 
 const applyTheme = () => {
   document.documentElement.setAttribute("data-theme", theme);
@@ -97,11 +105,15 @@ contactForm.addEventListener("submit", (event) => {
   }
 });
 
+// ===== GitHub 프로젝트 =====
 const projectList = document.querySelector("#project-list");
+const filterButtons = document.querySelector("#filter-buttons");
 const GITHUB_USERNAME = "gx2un";
 
-let projectState = { status: "loading", repos: [] };
+// 상태: 요청 상태 + 저장소 목록 + 선택한 필터를 한 객체에
+let projectState = { status: "loading", repos: [], filter: "all" };
 
+// 저장소 하나 → 카드 HTML
 const createCard = ({
   name,
   description,
@@ -120,10 +132,40 @@ const createCard = ({
     </article>
 `;
 
+// filter: 내 저장소만(fork 제외) → 선택한 언어만
+const getVisibleRepos = () => {
+  const { repos, filter } = projectState;
+  const ownRepos = repos.filter((repo) => !repo.fork);
+  if (filter === "all") return ownRepos;
+  return ownRepos.filter((repo) => repo.language === filter);
+};
+
+// 필터 버튼 그리기
+const renderFilters = () => {
+  const { repos, filter } = projectState;
+  const languages = repos
+    .filter((repo) => !repo.fork)
+    .map((repo) => repo.language)
+    .filter((language) => language);
+  const options = ["all", ...new Set(languages)];
+
+  filterButtons.innerHTML = options
+    .map(
+      (option) => `
+            <button class="filter-btn ${option === filter ? "active" : ""}" data-language="${option}">
+                ${option === "all" ? "전체" : option}
+            </button>
+        `,
+    )
+    .join("");
+};
+
+// 렌더링: 상태만 보고 화면 그리기
 const renderProjects = () => {
-  const { status, repos } = projectState;
+  const { status } = projectState;
 
   if (status === "loading") {
+    filterButtons.innerHTML = "";
     projectList.innerHTML = `
             <div class="spinner"></div>
             <p class="status-message">로딩 중...</p>
@@ -132,6 +174,7 @@ const renderProjects = () => {
   }
 
   if (status === "error") {
+    filterButtons.innerHTML = "";
     projectList.innerHTML = `
             <p class="status-message">프로젝트를 불러올 수 없습니다.</p>
             <button class="btn retry-btn">다시 시도</button>
@@ -142,17 +185,21 @@ const renderProjects = () => {
     return;
   }
 
-  if (repos.length === 0) {
+  renderFilters();
+  const visibleRepos = getVisibleRepos();
+
+  if (visibleRepos.length === 0) {
     projectList.innerHTML =
       '<p class="status-message">표시할 프로젝트가 없습니다.</p>';
     return;
   }
 
-  projectList.innerHTML = repos.map(createCard).join("");
+  projectList.innerHTML = visibleRepos.map(createCard).join("");
 };
 
+// 데이터 가져오기
 const fetchProjects = async () => {
-  projectState = { status: "loading", repos: [] };
+  projectState = { ...projectState, status: "loading" };
   renderProjects();
 
   try {
@@ -165,14 +212,23 @@ const fetchProjects = async () => {
     }
 
     const data = await response.json();
-    projectState = { status: "success", repos: data };
+    projectState = { ...projectState, status: "success", repos: data };
   } catch (error) {
     console.error(error);
-    projectState = { status: "error", repos: [] };
+    projectState = { ...projectState, status: "error", repos: [] };
   }
 
   renderProjects();
 };
+
+// 이벤트 위임: 부모에 한 번만 걸고, 눌린 버튼을 찾아서 처리
+filterButtons.addEventListener("click", (event) => {
+  const button = event.target.closest(".filter-btn");
+  if (!button) return;
+
+  projectState = { ...projectState, filter: button.dataset.language };
+  renderProjects();
+});
 
 fetchProjects();
 
