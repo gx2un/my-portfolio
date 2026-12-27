@@ -41,8 +41,8 @@ https://gx2un.github.io/my-portfolio/
 
 ## 📁 폴더 구조
 
-​```
-my-portfolio/
+```
+my-portfolio
 ├── index.html
 ├── css/
 │   └── style.css
@@ -51,7 +51,7 @@ my-portfolio/
 ├── images/
 │   └── profile.jpg
 └── screenshots/
-​```
+```
 
 ## 📸 스크린샷
 
