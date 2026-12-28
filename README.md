@@ -285,10 +285,17 @@ projectList.innerHTML = getVisibleRepos().map(createCard).join('');
 ### 다크 모드
 ![다크 모드 화면](screenshots/dark.png)
 
-### 스크롤 기능: 맨 위로 버튼 + 헤더 배경 변경 + 스크롤 애니메이션
-300px 이상 스크롤한 상태입니다. 오른쪽 아래에 **맨 위로 버튼(↑)**이 나타났고, **헤더 배경**이 포인트 색으로 바뀌었으며, 화면에 들어온 섹션이 **아래에서 떠오르며** 나타납니다.
+### 인터랙션 동작 확인 (햄버거 메뉴 · 부드러운 스크롤 · 맨 위로 버튼)
 
-![스크롤 기능](screenshots/scroll.png)
+| 기능 | 동작 전 | 동작 후 |
+|---|---|---|
+| 햄버거 메뉴 (모바일) | ![햄버거 닫힘](screenshots/hamburger-closed.png) | ![햄버거 열림](screenshots/hamburger-open.png) |
+| 부드러운 스크롤 (메뉴 Contact 클릭) | ![클릭 전](screenshots/smooth-before.png) | ![Contact로 이동](screenshots/smooth-after.png) |
+| 맨 위로 버튼 (300px 이상 스크롤) | ![버튼 표시](screenshots/scroll-top-show.png) | ![맨 위로 이동](screenshots/scroll-top-after.png) |
+
+- **햄버거 메뉴**: ☰ 클릭 → nav에 `active` class 추가 → 메뉴 표시. 다시 클릭하면 숨김.
+- **부드러운 스크롤**: 메뉴 링크 클릭 → `scroll-behavior: smooth`로 해당 섹션까지 부드럽게 이동하고, 모바일에서는 메뉴가 자동으로 닫힘.
+- **맨 위로 버튼**: 300px 이상 스크롤하면 `show` class가 붙어 ↑ 버튼 표시 → 클릭하면 `scrollTo({ top: 0 })`로 맨 위로 이동하고 버튼이 다시 숨겨짐.
 
 ### 프로젝트 언어 필터
 ![언어 필터](screenshots/filter.png)
